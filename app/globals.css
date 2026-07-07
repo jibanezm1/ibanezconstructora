@@ -1,0 +1,108 @@
+:root {
+  --background: #f6f4ef;
+  --foreground: #202124;
+  --muted: #61656b;
+  --accent: #d7a339;
+  --panel: rgba(255, 255, 255, 0.86);
+  --line: rgba(32, 33, 36, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.site-shell {
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  align-items: center;
+  padding: 32px clamp(20px, 5vw, 72px);
+  background:
+    linear-gradient(90deg, rgba(18, 19, 20, 0.76), rgba(18, 19, 20, 0.2)),
+    url("https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1800&q=80")
+      center / cover;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 28vh;
+  background: linear-gradient(0deg, rgba(246, 244, 239, 0.92), transparent);
+  pointer-events: none;
+}
+
+.brand {
+  position: absolute;
+  top: 28px;
+  left: clamp(20px, 5vw, 72px);
+  z-index: 1;
+  color: #ffffff;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.status-panel {
+  position: relative;
+  z-index: 1;
+  width: min(680px, 100%);
+  padding-block: 72px;
+  color: #ffffff;
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+  color: var(--accent);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+h1 {
+  max-width: 9ch;
+  margin: 0;
+  font-size: clamp(3.5rem, 9vw, 7.8rem);
+  line-height: 0.92;
+  letter-spacing: 0;
+}
+
+.summary {
+  max-width: 560px;
+  margin: 28px 0 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    align-items: end;
+    padding-block: 96px 72px;
+  }
+
+  .brand {
+    top: 22px;
+  }
+
+  .status-panel {
+    padding-block: 40px;
+  }
+}
